@@ -70,6 +70,34 @@ RSpec.describe SOLDNTime, :time do
           expect(described_class.today.to_s).to eq "1938-05-12"
         end
       end
+
+      context "when the date is the start of daylight saving" do # rubocop:disable RSpec/NestedGroups
+        it "keeps the previous listings day before 04:00" do
+          travel_to(Time.zone.parse("2026-03-29 03:59"))
+
+          expect(described_class.today).to eq "2026-03-28".to_date
+        end
+
+        it "starts the new listings day at 04:00" do
+          travel_to(Time.zone.parse("2026-03-29 04:00"))
+
+          expect(described_class.today).to eq "2026-03-29".to_date
+        end
+      end
+
+      context "when the date is the end of daylight saving" do # rubocop:disable RSpec/NestedGroups
+        it "keeps the previous listings day before 04:00" do
+          travel_to(Time.zone.parse("2026-10-25 03:59"))
+
+          expect(described_class.today).to eq "2026-10-24".to_date
+        end
+
+        it "starts the new listings day at 04:00" do
+          travel_to(Time.zone.parse("2026-10-25 04:00"))
+
+          expect(described_class.today).to eq "2026-10-25".to_date
+        end
+      end
     end
   end
 

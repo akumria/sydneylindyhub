@@ -5,7 +5,7 @@ class SOLDNTime
 
   class << self
     def today
-      if Date.current.midnight > 4.hours.ago
+      if Time.current.hour < 4
         Date.current.yesterday
       else
         Date.current
